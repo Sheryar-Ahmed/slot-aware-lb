@@ -1,0 +1,398 @@
+{
+  "settings": {
+    "pods": 12,
+    "slots": 4,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "warmupMs": 15000,
+    "durationMs": 90000,
+    "node": "v22.23.3",
+    "platform": "win32"
+  },
+  "results": [
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 1,
+      "summary": {
+        "requests": 1179,
+        "served": 1097,
+        "refusedByWorker": 82,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.06955046649703138,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 974.9279877834051,
+        "totalP99Ms": 7562.674868241273,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.509883951410302
+      },
+      "predictedShare": 0.06955046649703138,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 2,
+      "summary": {
+        "requests": 1199,
+        "served": 1098,
+        "refusedByWorker": 101,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.08423686405337781,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1052.742773964579,
+        "totalP99Ms": 8009.656689379233,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.50984081113711
+      },
+      "predictedShare": 0.08423686405337781,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 3,
+      "summary": {
+        "requests": 1188,
+        "served": 1103,
+        "refusedByWorker": 85,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.07154882154882154,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1035.8380152139289,
+        "totalP99Ms": 8004.762823591824,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.52066112763714
+      },
+      "predictedShare": 0.0723905723905724,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 4,
+      "summary": {
+        "requests": 1207,
+        "served": 1095,
+        "refusedByWorker": 112,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.0927920463960232,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 966.6508491220047,
+        "totalP99Ms": 8012.125529463214,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.56766547892039
+      },
+      "predictedShare": 0.09527754763877382,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 5,
+      "summary": {
+        "requests": 1222,
+        "served": 1098,
+        "refusedByWorker": 124,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.10147299509001637,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1054.4948900271775,
+        "totalP99Ms": 7423.606677572534,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.746586185181513
+      },
+      "predictedShare": 0.10147299509001637,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 6,
+      "summary": {
+        "requests": 1141,
+        "served": 1036,
+        "refusedByWorker": 105,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.09202453987730061,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 980.8103457288962,
+        "totalP99Ms": 8007.608296309583,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.076610538482782
+      },
+      "predictedShare": 0.09202453987730061,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 1,
+      "summary": {
+        "requests": 1663,
+        "served": 1379,
+        "refusedByWorker": 284,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.17077570655441973,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 994.2804765741239,
+        "totalP99Ms": 8001.383242938176,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.59824120416306
+      },
+      "predictedShare": 0.17077570655441973,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 2,
+      "summary": {
+        "requests": 1677,
+        "served": 1352,
+        "refusedByWorker": 325,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.1937984496124031,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1061.735733074005,
+        "totalP99Ms": 8003.209143619417,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.72025343664427
+      },
+      "predictedShare": 0.19558735837805605,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 3,
+      "summary": {
+        "requests": 1680,
+        "served": 1395,
+        "refusedByWorker": 285,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.16964285714285715,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1037.5668915838469,
+        "totalP99Ms": 8004.474986395144,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.60132524077926
+      },
+      "predictedShare": 0.17142857142857143,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 4,
+      "summary": {
+        "requests": 1629,
+        "served": 1337,
+        "refusedByWorker": 292,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.17925107427869857,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1038.038528424826,
+        "totalP99Ms": 8002.043823512977,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.538118536198454
+      },
+      "predictedShare": 0.17925107427869857,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 5,
+      "summary": {
+        "requests": 1691,
+        "served": 1392,
+        "refusedByWorker": 299,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.17681845062093435,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1057.1540776267575,
+        "totalP99Ms": 6888.782296179459,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.649458865060296
+      },
+      "predictedShare": 0.17563571850975754,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 6,
+      "summary": {
+        "requests": 1612,
+        "served": 1328,
+        "refusedByWorker": 284,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.1761786600496278,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1003.9687590812828,
+        "totalP99Ms": 8007.674140549545,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.460134174616542
+      },
+      "predictedShare": 0.1774193548387097,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 1,
+      "summary": {
+        "requests": 1663,
+        "served": 1635,
+        "refusedByWorker": 28,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.01683704149128082,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1264.9856308968156,
+        "totalP99Ms": 8013.204642938177,
+        "waitP99Ms": 1781,
+        "lagP99Ms": 14.504309567619202
+      },
+      "predictedShare": 0.016235718580877932,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 2,
+      "summary": {
+        "requests": 1677,
+        "served": 1636,
+        "refusedByWorker": 41,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.024448419797257006,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1387.6740645247191,
+        "totalP99Ms": 8009.901213089994,
+        "waitP99Ms": 1800,
+        "lagP99Ms": 14.767945028012036
+      },
+      "predictedShare": 0.024448419797257006,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 3,
+      "summary": {
+        "requests": 1680,
+        "served": 1660,
+        "refusedByWorker": 20,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.011904761904761904,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1316.2676691914094,
+        "totalP99Ms": 8007.408125040238,
+        "waitP99Ms": 1819,
+        "lagP99Ms": 14.57997816590796
+      },
+      "predictedShare": 0.01011904761904762,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 4,
+      "summary": {
+        "requests": 1629,
+        "served": 1594,
+        "refusedByWorker": 35,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.021485573971761818,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1386.9189141435854,
+        "totalP99Ms": 8016.155845494941,
+        "waitP99Ms": 1883,
+        "lagP99Ms": 14.228830497693707
+      },
+      "predictedShare": 0.022099447513812154,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 5,
+      "summary": {
+        "requests": 1691,
+        "served": 1660,
+        "refusedByWorker": 31,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.018332347723240685,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1425.2672295352495,
+        "totalP99Ms": 8000.30795501449,
+        "waitP99Ms": 1883,
+        "lagP99Ms": 14.606399333388254
+      },
+      "predictedShare": 0.018332347723240685,
+      "matches": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 6,
+      "summary": {
+        "requests": 1612,
+        "served": 1559,
+        "refusedByWorker": 53,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.03287841191066997,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1345.6918718692032,
+        "totalP99Ms": 8011.202625351529,
+        "waitP99Ms": 1849,
+        "lagP99Ms": 14.639287649857579
+      },
+      "predictedShare": 0.03287841191066997,
+      "matches": true,
+      "invalid": []
+    }
+  ]
+}

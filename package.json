@@ -1,0 +1,23 @@
+{
+  "name": "slot-aware-lb",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Why a service with free capacity still refuses work, and what stops it",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc",
+    "sim": "node simulator/cli.ts",
+    "bench:local": "node load/local.ts",
+    "cluster:up": "bash scripts/cluster.sh up",
+    "cluster:bench": "bash scripts/cluster.sh bench",
+    "cluster:down": "bash scripts/cluster.sh down"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

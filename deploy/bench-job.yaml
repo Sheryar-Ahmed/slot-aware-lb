@@ -1,0 +1,30 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: bench
+  namespace: slot-lb
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+        - name: bench
+          image: slot-aware-lb:dev
+          imagePullPolicy: Never
+          command: [sh, -c, "node load/probe-service.ts && node load/cluster.ts"]
+          env:
+            - { name: LOADS, value: "0.7" }
+            - { name: SEEDS, value: "1" }
+            - { name: DURATION_S, value: "75" }
+            - { name: WARMUP_S, value: "15" }
+          resources:
+            requests: { cpu: 500m, memory: 128Mi }
+            limits: { memory: 512Mi }
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }

@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: haproxy-no-queue
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: haproxy-no-queue }
+  template:
+    metadata:
+      labels: { app: haproxy-no-queue }
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: proxy
+          image: haproxy:3.4.9-alpine3.25
+          args: [haproxy, -db, -f, /config/haproxy.cfg]
+          ports: [{ containerPort: 8080 }]
+          readinessProbe:
+            httpGet: { path: /ready, port: 8404 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          volumeMounts: [{ name: config, mountPath: /config, readOnly: true }]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 99
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+      volumes:
+        - name: config
+          configMap: { name: haproxy-no-queue }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: haproxy-no-queue
+spec:
+  selector: { app: haproxy-no-queue }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: haproxy-queue
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: haproxy-queue }
+  template:
+    metadata:
+      labels: { app: haproxy-queue }
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: proxy
+          image: haproxy:3.4.9-alpine3.25
+          args: [haproxy, -db, -f, /config/haproxy.cfg]
+          ports: [{ containerPort: 8080 }]
+          readinessProbe:
+            httpGet: { path: /ready, port: 8404 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          volumeMounts: [{ name: config, mountPath: /config, readOnly: true }]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 99
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+      volumes:
+        - name: config
+          configMap: { name: haproxy-queue }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: haproxy-queue
+spec:
+  selector: { app: haproxy-queue }
+  ports: [{ port: 8080, targetPort: 8080 }]

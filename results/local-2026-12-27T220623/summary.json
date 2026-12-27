@@ -1,0 +1,470 @@
+{
+  "settings": {
+    "pods": 12,
+    "slots": 4,
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "warmupMs": 15000,
+    "durationMs": 90000,
+    "node": "v22.23.3",
+    "platform": "win32"
+  },
+  "results": [
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 1,
+      "summary": {
+        "requests": 1179,
+        "served": 1097,
+        "refusedByWorker": 82,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.06955046649703138,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 976.6820707018196,
+        "totalP99Ms": 7547.115268241276,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.532122468270245
+      },
+      "predictedMean": 0.08198473282442752,
+      "predictedRange": [
+        0.06191687871077184,
+        0.10347752332485156
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 2,
+      "summary": {
+        "requests": 1199,
+        "served": 1097,
+        "refusedByWorker": 102,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.08507089241034195,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1052.5343456769915,
+        "totalP99Ms": 8008.309619478008,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.542049956966366
+      },
+      "predictedMean": 0.09641034195162615,
+      "predictedRange": [
+        0.07756463719766472,
+        0.11592994161801501
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 3,
+      "summary": {
+        "requests": 1188,
+        "served": 1102,
+        "refusedByWorker": 86,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.0723905723905724,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1028.8508279477282,
+        "totalP99Ms": 8005.242598403711,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.582141169710667
+      },
+      "predictedMean": 0.0888998316498321,
+      "predictedRange": [
+        0.06818181818181818,
+        0.10942760942760943
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 4,
+      "summary": {
+        "requests": 1207,
+        "served": 1093,
+        "refusedByWorker": 114,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.09444904722452362,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 974.5630174878024,
+        "totalP99Ms": 8005.536167134487,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.42653220971988
+      },
+      "predictedMean": 0.0958790389395196,
+      "predictedRange": [
+        0.07539353769676885,
+        0.11681855840927921
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 5,
+      "summary": {
+        "requests": 1222,
+        "served": 1098,
+        "refusedByWorker": 124,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.10147299509001637,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1056.2388644431994,
+        "totalP99Ms": 7588.93463139396,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.196214654570213
+      },
+      "predictedMean": 0.0970327332242226,
+      "predictedRange": [
+        0.07610474631751228,
+        0.11865793780687398
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.5,
+      "seed": 6,
+      "summary": {
+        "requests": 1141,
+        "served": 1035,
+        "refusedByWorker": 106,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.09290096406660824,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 984.174632893235,
+        "totalP99Ms": 8015.113945806734,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.452070546205505
+      },
+      "predictedMean": 0.08356617002629271,
+      "predictedRange": [
+        0.06397896581945661,
+        0.10341805433829973
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 1,
+      "summary": {
+        "requests": 1663,
+        "served": 1378,
+        "refusedByWorker": 285,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.1713770294648226,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 993.2173320607544,
+        "totalP99Ms": 8002.990142938179,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.513197907450376
+      },
+      "predictedMean": 0.1678430547203849,
+      "predictedRange": [
+        0.14912808177991582,
+        0.18701142513529764
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 2,
+      "summary": {
+        "requests": 1677,
+        "served": 1349,
+        "refusedByWorker": 328,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.19558735837805605,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1065.3289478572115,
+        "totalP99Ms": 8006.016850025844,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.432943650106608
+      },
+      "predictedMean": 0.18620572450804979,
+      "predictedRange": [
+        0.16517590936195586,
+        0.2045319022063208
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 3,
+      "summary": {
+        "requests": 1680,
+        "served": 1394,
+        "refusedByWorker": 286,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.17023809523809524,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1033.3399219149433,
+        "totalP99Ms": 8007.4283313863125,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.709838078575558
+      },
+      "predictedMean": 0.17747321428571416,
+      "predictedRange": [
+        0.15595238095238095,
+        0.1976190476190476
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 4,
+      "summary": {
+        "requests": 1629,
+        "served": 1339,
+        "refusedByWorker": 290,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.1780233271945979,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1042.7804284248195,
+        "totalP99Ms": 8005.117578570149,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.396202844189247
+      },
+      "predictedMean": 0.1759189686924507,
+      "predictedRange": [
+        0.15592387968078575,
+        0.19705340699815838
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 5,
+      "summary": {
+        "requests": 1691,
+        "served": 1395,
+        "refusedByWorker": 296,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.17504435245416913,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1055.358699297969,
+        "totalP99Ms": 6894.339796179454,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.659115476279112
+      },
+      "predictedMean": 0.18157776463630976,
+      "predictedRange": [
+        0.1614429331756357,
+        0.20283855706682435
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 6,
+      "summary": {
+        "requests": 1612,
+        "served": 1326,
+        "refusedByWorker": 286,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.1774193548387097,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1009.5054347895202,
+        "totalP99Ms": 8010.909525351533,
+        "waitP99Ms": 0,
+        "lagP99Ms": 14.458163331750256
+      },
+      "predictedMean": 0.17321712158808905,
+      "predictedRange": [
+        0.15384615384615385,
+        0.19416873449131514
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 1,
+      "summary": {
+        "requests": 1663,
+        "served": 1634,
+        "refusedByWorker": 29,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.017438364401683705,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1276.557547843775,
+        "totalP99Ms": 8003.5932639531675,
+        "waitP99Ms": 1819,
+        "lagP99Ms": 14.861801953884424
+      },
+      "predictedMean": 0.018235718580877944,
+      "predictedRange": [
+        0.0072158749248346366,
+        0.03307276007215875
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 2,
+      "summary": {
+        "requests": 1677,
+        "served": 1639,
+        "refusedByWorker": 38,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.022659511031604056,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1394.6864479384385,
+        "totalP99Ms": 8010.541719028115,
+        "waitP99Ms": 1832,
+        "lagP99Ms": 14.844432956633682
+      },
+      "predictedMean": 0.024538461538461547,
+      "predictedRange": [
+        0.01073345259391771,
+        0.04114490161001789
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 3,
+      "summary": {
+        "requests": 1680,
+        "served": 1667,
+        "refusedByWorker": 13,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.007738095238095238,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1315.0273291812155,
+        "totalP99Ms": 8005.219439986111,
+        "waitP99Ms": 1799,
+        "lagP99Ms": 14.778787522111088
+      },
+      "predictedMean": 0.02270892857142856,
+      "predictedRange": [
+        0.009523809523809525,
+        0.039285714285714285
+      ],
+      "withinRange": false,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 4,
+      "summary": {
+        "requests": 1629,
+        "served": 1592,
+        "refusedByWorker": 37,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.022713321055862493,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1383.4725949505737,
+        "totalP99Ms": 8007.43165796042,
+        "waitP99Ms": 1884,
+        "lagP99Ms": 14.522861686775286
+      },
+      "predictedMean": 0.02229097605893185,
+      "predictedRange": [
+        0.009208103130755065,
+        0.039287906691221605
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 5,
+      "summary": {
+        "requests": 1691,
+        "served": 1660,
+        "refusedByWorker": 31,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.018332347723240685,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1412.2815058620545,
+        "totalP99Ms": 8002.027270592793,
+        "waitP99Ms": 1817,
+        "lagP99Ms": 14.448374715379032
+      },
+      "predictedMean": 0.022432879952690693,
+      "predictedRange": [
+        0.008870490833826138,
+        0.03784742755765819
+      ],
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 6,
+      "summary": {
+        "requests": 1612,
+        "served": 1559,
+        "refusedByWorker": 53,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.03287841191066997,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1344.683253530413,
+        "totalP99Ms": 8012.894540549543,
+        "waitP99Ms": 1832,
+        "lagP99Ms": 14.422366856102599
+      },
+      "predictedMean": 0.023228287841191107,
+      "predictedRange": [
+        0.01054590570719603,
+        0.03970223325062035
+      ],
+      "withinRange": true,
+      "invalid": []
+    }
+  ]
+}

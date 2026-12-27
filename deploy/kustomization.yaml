@@ -1,0 +1,15 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: slot-lb
+resources:
+  - namespace.yaml
+  - workers.yaml
+  - envoy.yaml
+  - haproxy.yaml
+configMapGenerator:
+  - name: envoy-config
+    files: [envoy-config.yaml]
+  - name: haproxy-no-queue
+    files: [haproxy.cfg=haproxy-no-queue.cfg]
+  - name: haproxy-queue
+    files: [haproxy.cfg=haproxy-queue.cfg]

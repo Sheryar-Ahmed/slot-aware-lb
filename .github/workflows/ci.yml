@@ -1,0 +1,49 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+  smoke:
+    # Every approach on a real cluster at 70% load, one seed.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check proxy configs
+        run: |
+          for name in queue no-queue; do
+            docker run --rm -v "$PWD/deploy:/config:ro" haproxy:3.4.9-alpine3.25 haproxy -c -f "/config/haproxy-$name.cfg"
+          done
+          docker run --rm -v "$PWD/deploy:/config:ro" envoyproxy/envoy:distroless-v1.40.2 --mode validate --config-path /config/envoy-config.yaml
+      - name: Start cluster
+        run: bash scripts/cluster.sh up
+      - name: Run smoke test
+        run: bash scripts/cluster.sh bench
+      - name: Show pods on failure
+        if: failure()
+        run: kubectl -n slot-lb get pods -o wide
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: cluster-log
+          path: results/cluster.log
+          if-no-files-found: ignore

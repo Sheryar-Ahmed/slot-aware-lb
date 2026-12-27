@@ -1,0 +1,88 @@
+# B1 and B8 differ only in the number of replicas.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: envoy-1
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: envoy-1 }
+  template:
+    metadata:
+      labels: { app: envoy-1 }
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: proxy
+          image: envoyproxy/envoy:distroless-v1.40.2
+          args: [--config-path, /config/envoy-config.yaml, --concurrency, "1"]
+          ports: [{ containerPort: 8080 }]
+          readinessProbe:
+            httpGet: { path: /ready, port: 9901 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          volumeMounts: [{ name: config, mountPath: /config, readOnly: true }]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+      volumes:
+        - name: config
+          configMap: { name: envoy-config }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: envoy-1
+spec:
+  selector: { app: envoy-1 }
+  ports: [{ port: 8080, targetPort: 8080 }]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: envoy-8
+spec:
+  replicas: 8
+  selector:
+    matchLabels: { app: envoy-8 }
+  template:
+    metadata:
+      labels: { app: envoy-8 }
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: proxy
+          image: envoyproxy/envoy:distroless-v1.40.2
+          args: [--config-path, /config/envoy-config.yaml, --concurrency, "1"]
+          ports: [{ containerPort: 8080 }]
+          readinessProbe:
+            httpGet: { path: /ready, port: 9901 }
+            periodSeconds: 5
+            timeoutSeconds: 3
+          resources:
+            requests: { cpu: 20m, memory: 32Mi }
+            limits: { memory: 128Mi }
+          volumeMounts: [{ name: config, mountPath: /config, readOnly: true }]
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 65532
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+      volumes:
+        - name: config
+          configMap: { name: envoy-config }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: envoy-8
+spec:
+  selector: { app: envoy-8 }
+  ports: [{ port: 8080, targetPort: 8080 }]
