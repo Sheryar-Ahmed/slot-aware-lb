@@ -1,67 +1,69 @@
-# slot-aware-lb
+# Your servers have room. So why do they refuse requests?
 
-Some services can only do a few things at once, such as a browser renderer with 4 tabs. Each pod has a fixed number of slots and refuses work when they are full. This project measures why such a service refuses requests while most of its slots are free, and what stops it.
+**Same servers, same traffic. One refuses about 1 in 6 requests. The other refuses none. The only change is how requests are handed out.**
 
-**Status:** all six approaches run on Kubernetes and pass a smoke test. The full benchmark, with four load levels and five repeats, has not run yet.
+![Two groups of 12 pods get the same requests. Random routing refuses 16 of 115 while pods sit idle. Slot-aware routing refuses none.](media/hero.gif)
 
-## First results on Kubernetes
+## The problem
 
-One run at 70% load, with the same 1,344 requests sent through each approach:
+Some apps can only do a few things at once: a browser that makes PDFs, a GPU that runs a model, a video converter. Give each copy (a "pod") 4 job slots and it says "busy" to the 5th request.
 
-| Approach | Refused | Predicted |
+Kubernetes doesn't know that. In its usual setup it picks a pod **at random**. Some pods get swamped while others sit idle, and your users see errors.
+
+The usual reaction is to buy more servers. You probably don't need them yet.
+
+## The result
+
+![Requests refused at 70% load: random pod 17.6%, slot-aware with a short wait 0%](media/results.svg)
+
+## The fix
+
+Send each request to a pod that has room. If every pod is full, wait a moment before giving up.
+
+![A request goes to the pod with most room. If all are full it waits up to 2 seconds. Only then is it refused.](media/how-it-works.svg)
+
+In HAProxy, three settings do the work:
+
+```
+balance leastconn           # pick the pod with the fewest jobs
+default-server maxconn 4    # never send more than it can handle
+timeout queue 2s            # all full? wait up to 2 seconds
+```
+
+[Full config](deploy/haproxy-queue.cfg)
+
+## The surprise: more proxies made it worse
+
+Envoy can also prefer less busy pods. With 1 proxy it refused 4.7%. With 8 proxies it refused 14%, close to random.
+
+![Two proxies each see only their own two requests, while the pod is already full](media/blind-proxies.svg)
+
+## The trade-offs
+
+| Choice | You get | You pay |
 |---|---|---|
-| A. Kubernetes Service (random) | 17.19% | 16.48% |
-| B8. Envoy least request, 8 replicas | 14.43% | 13.19% |
-| B1. Envoy least request, 1 replica | 4.24% | 3.85% |
-| E. Random, 2 s queue in each pod | 1.12% | 1.70% |
-| C. HAProxy, slot-aware, no queue | 0.07% | 0.07% |
-| D. HAProxy, slot-aware, 2 s shared queue | 0.00% | 0.00% |
+| Random (Kubernetes default) | Nothing to run | Errors while pods sit idle |
+| Let each pod keep its own queue | Few errors, no new parts | People wait at one pod while another is free |
+| Slot-aware, no queue | Almost no errors at 70% load | Errors as soon as every slot is taken |
+| **Slot-aware + short queue** | **Fewest errors** | **Some waits, and one more thing to run** |
 
-A refused 231 requests, each one while another pod had a free slot. This is a single run, so it shows that the setup works. It is not the final result. Details are in [milestone 2](docs/milestone-2.md).
+Know this before you copy it:
 
-## Predictions
+- **One balancer is one point of failure.** Two of them would not share counts. That is not tested here yet.
+- **The slot number has to be right.** Set it too high and pods overload. Too low and you waste money.
+- **A queue is not extra capacity.** If more work arrives than fits, something has to be refused.
+- **You may not need this.** If one pod handles hundreds of requests at once, the default is fine.
 
-Refused requests from the simulator: 12 pods, 4 slots each, jobs averaging 1.5 s.
+## Try it
 
-| Approach | 50% load | 70% | 85% | 110% |
-|---|---|---|---|---|
-| A. Random pod, no queue | 9.50% | 18.44% | 24.98% | 34.71% |
-| B1. Least request, 1 proxy | 0.53% | 5.57% | 12.58% | 25.15% |
-| B8. Least request, 8 proxies | 6.61% | 15.18% | 22.03% | 32.53% |
-| C. Slot-aware, no queue | 0.00% | 0.36% | 3.58% | 16.18% |
-| D. Slot-aware, 2 s shared queue | 0.00% | 0.00% | 0.00% | 8.96% |
-| E. Random pod, 2 s queue in each pod | 0.50% | 2.50% | 5.87% | 15.60% |
-
-At 110% load, any approach must refuse about 9.1% over a long run, because the work does not fit. D shows slightly less because each run is finite.
-
-A and C also agree with the Erlang B formula from queueing theory, and the tests check this.
-
-## Measured locally
-
-Real workers over HTTP on one laptop, with the load runner picking a random worker:
-
-| Approach | Load | Requests | Measured | Predicted |
-|---|---|---|---|---|
-| A | 50% | 7,136 | 8.53% | 8.58% |
-| A | 70% | 9,952 | 17.78% | 17.83% |
-| E | 70% | 9,952 | 2.09% | 2.07% |
-
-Each row is 6 runs. Here the simulator repeats the exact jobs and routing of each run, so luck plays no part, and all 18 runs are within 0.5 percentage points of their prediction. Every refusal happened while another worker had a free slot.
-
-Per-run numbers are in [results/local-2026-12-27T220850/summary.json](results/local-2026-12-27T220850/summary.json).
-
-## Run it
-
-Needs Node 22.18 or later.
+See the numbers in a few seconds. You need Node 22.18 or later:
 
 ```
 npm install
-npm test
 npm run sim
-npm run bench:local
 ```
 
-On a machine with Docker, kind and kubectl:
+Run the real thing with Docker, kind and kubectl:
 
 ```
 npm run cluster:up
@@ -69,15 +71,17 @@ npm run cluster:bench
 npm run cluster:down
 ```
 
-The default cluster run sends 75 seconds of traffic through each approach at 70% load.
+## Can you trust these numbers?
 
-`npm run sim` prints the predictions in a few seconds. `npm run bench:local` takes about 2 minutes.
+- **Real proxies on a real cluster.** The results chart is measured, not simulated. The animation comes from the simulator.
+- **Predicted first.** A simulator predicted every result, and all of them landed in the expected range.
+- **Rules before results.** The [pass rules](docs/method.md) for the full benchmark were published before any full run.
+- **Still early.** The chart is 2 runs at one load level. The full benchmark, with 4 load levels and 5 repeats, is next.
+- **Fake jobs.** Workers wait on a timer. Real jobs also slow each other down, and that is not measured.
 
-## Limits
+## Dig deeper
 
-- The local run does not test kube-proxy, Envoy or HAProxy. The runner chooses the pod itself.
-- Workers wait on a timer and use almost no CPU. Real jobs also slow each other down.
-- The local workers share one process, so they do not show network or scheduling effects between machines.
-- The simulator assumes proxies start with no shared knowledge and that routing takes no time.
-
-More detail: [method and pass rules](docs/method.md), [milestone 1](docs/milestone-1.md) and [milestone 2](docs/milestone-2.md).
+- [Method and pass rules](docs/method.md)
+- [How the simulator was checked](docs/milestone-1.md)
+- [Kubernetes setup and results](docs/milestone-2.md)
+- [The simulator](simulator/sim.ts), [the worker](worker/slots.ts) and [the load runner](load/runner.ts)

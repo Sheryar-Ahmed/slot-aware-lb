@@ -14,10 +14,12 @@
     "bench:local": "node load/local.ts",
     "cluster:up": "bash scripts/cluster.sh up",
     "cluster:bench": "bash scripts/cluster.sh bench",
-    "cluster:down": "bash scripts/cluster.sh down"
+    "cluster:down": "bash scripts/cluster.sh down",
+    "media": "node media/build.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
+    "sharp": "^0.35.6",
     "typescript": "^7.1.2"
   }
 }

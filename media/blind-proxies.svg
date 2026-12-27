@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="Two proxies each count only their own two requests. Together they fill all four slots, so the next request is refused.">
+<rect width="860" height="290" rx="12" fill="#ffffff"/>
+<defs><marker id="grey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#666666"/></marker><marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#dc3c3d"/></marker></defs>
+<rect x="40" y="40" width="170" height="60" rx="10" fill="#257de0" stroke="none" stroke-width="1.5"/>
+<text x="125" y="65.5" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle">Proxy 1</text>
+<text x="125" y="84.5" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle">I sent it 2 requests</text>
+<rect x="650" y="40" width="170" height="60" rx="10" fill="#6a4ce2" stroke="none" stroke-width="1.5"/>
+<text x="735" y="65.5" font-size="16" fill="#ffffff" font-weight="600" text-anchor="middle">Proxy 2</text>
+<text x="735" y="84.5" font-size="13" fill="#ffffff" font-weight="400" text-anchor="middle">I sent it 2 requests</text>
+<text x="125" y="130" font-size="15" fill="#191919" font-weight="600" text-anchor="middle">Looks half empty to me</text>
+<text x="735" y="130" font-size="15" fill="#191919" font-weight="600" text-anchor="middle">Looks half empty to me</text>
+<rect x="340" y="104" width="180" height="92" rx="10" fill="#f6f7f9" stroke="#dc3c3d" stroke-width="2.5"/>
+<text x="430" y="134" font-size="16" fill="#dc3c3d" font-weight="600" text-anchor="middle">This pod is full</text>
+<rect x="366" y="150" width="26" height="26" rx="5" fill="#257de0"/>
+<rect x="400" y="150" width="26" height="26" rx="5" fill="#257de0"/>
+<rect x="434" y="150" width="26" height="26" rx="5" fill="#6a4ce2"/>
+<rect x="468" y="150" width="26" height="26" rx="5" fill="#6a4ce2"/>
+<path d="M210 70H280V150H336" fill="none" stroke="#dc3c3d" stroke-width="2" marker-end="url(#red)"/>
+<path d="M650 70H580V150H524" fill="none" stroke="#dc3c3d" stroke-width="2" marker-end="url(#red)"/>
+<text x="430" y="236" font-size="15" fill="#191919" font-weight="600" text-anchor="middle">Each proxy sees only its own traffic.</text>
+<text x="430" y="258" font-size="14" fill="#666666" font-weight="400" text-anchor="middle">The more proxies you add, the closer “send it to the least busy pod” gets to a random guess.</text>
+</svg>

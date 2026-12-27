@@ -9,6 +9,37 @@ Two independent checks:
 
 The first version of the second check compared each run with the range that chance would give 99% of the time. It passed once and flagged 1 of 18 runs the next time. The flagged run was a lucky draw: repeating its exact routing in the simulator explained it. With 18 runs, a 99% range raises a false alarm about one time in six, so the check now compares exact routing. All three result folders are kept.
 
+## Predictions
+
+Refused requests from the simulator: 12 pods, 4 slots each, jobs averaging 1.5 s.
+
+| Approach | 50% load | 70% | 85% | 110% |
+|---|---|---|---|---|
+| A. Random pod, no queue | 9.50% | 18.44% | 24.98% | 34.71% |
+| B1. Least request, 1 proxy | 0.53% | 5.57% | 12.58% | 25.15% |
+| B8. Least request, 8 proxies | 6.61% | 15.18% | 22.03% | 32.53% |
+| C. Slot-aware, no queue | 0.00% | 0.36% | 3.58% | 16.18% |
+| D. Slot-aware, 2 s shared queue | 0.00% | 0.00% | 0.00% | 8.96% |
+| E. Random pod, 2 s queue in each pod | 0.50% | 2.50% | 5.87% | 15.60% |
+
+At 110% load, any approach must refuse about 9.1% over a long run, because the work does not fit. D shows slightly less because each run is finite.
+
+A and C also agree with the Erlang B formula from queueing theory, and the tests check this.
+
+## Measured locally
+
+Real workers over HTTP on one laptop, with the load runner picking a random worker:
+
+| Approach | Load | Requests | Measured | Predicted |
+|---|---|---|---|---|
+| A | 50% | 7,136 | 8.53% | 8.58% |
+| A | 70% | 9,952 | 17.78% | 17.83% |
+| E | 70% | 9,952 | 2.09% | 2.07% |
+
+Each row is 6 runs. Here the simulator repeats the exact jobs and routing of each run, so luck plays no part, and all 18 runs are within 0.5 percentage points of their prediction. Every refusal happened while another worker had a free slot.
+
+Per-run numbers are in [results/local-2026-12-27T220850/summary.json](../results/local-2026-12-27T220850/summary.json).
+
 ## Questions still open at the start
 
 | Question | Answer | Basis |
