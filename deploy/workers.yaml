@@ -15,7 +15,7 @@ spec:
       terminationGracePeriodSeconds: 20
       containers:
         - name: worker
-          image: slot-aware-lb:dev
+          image: stop-dropping-requests:dev
           imagePullPolicy: Never
           env:
             - { name: SLOTS, value: "4" }
@@ -70,7 +70,7 @@ spec:
       terminationGracePeriodSeconds: 20
       containers:
         - name: worker
-          image: slot-aware-lb:dev
+          image: stop-dropping-requests:dev
           imagePullPolicy: Never
           env:
             - { name: SLOTS, value: "4" }

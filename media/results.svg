@@ -1,19 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 366" width="900" height="366" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="Refused, out of every 100 requests Pick a pod at random: 17.6. 8 proxies, counting separately: 14.0. 1 proxy: 4.7. One shared counter: 0.0">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 366" width="900" height="366" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="Refused, out of every 100 requests Pick a pod at random: 18.3. 8 proxies, counting separately: 15.5. 1 proxy: 6.3. One shared counter: 0.0">
 <rect width="900" height="366" rx="12" fill="#ffffff"/>
 <text x="28" y="40" font-size="23" fill="#191919" font-weight="700" text-anchor="start">Refused, out of every 100 requests</text>
-<text x="28" y="66" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Lower is better. 12 pods with 70% of their slots needed. Same requests for everyone.</text>
+<text x="28" y="66" font-size="15" fill="#666666" font-weight="400" text-anchor="start">Lower is better. Average of 5 runs with 70% of all slots needed. Same requests for everyone.</text>
 <text x="312" y="119" font-size="17" fill="#191919" font-weight="700" text-anchor="end">Pick a pod at random</text>
 <text x="312" y="139" font-size="14" fill="#666666" font-weight="400" text-anchor="end">the Kubernetes default</text>
 <path d="M330 104h415.0a5 5 0 0 1 5 5v26a5 5 0 0 1 -5 5h-415.0z" fill="#dc3c3d"/>
-<text x="764" y="130" font-size="24" fill="#191919" font-weight="700" text-anchor="start">17.6</text>
+<text x="764" y="130" font-size="24" fill="#191919" font-weight="700" text-anchor="start">18.3</text>
 <text x="312" y="185" font-size="17" fill="#191919" font-weight="700" text-anchor="end">8 proxies, counting separately</text>
 <text x="312" y="205" font-size="14" fill="#666666" font-weight="400" text-anchor="end">Envoy, least request</text>
-<path d="M330 170h328.7a5 5 0 0 1 5 5v26a5 5 0 0 1 -5 5h-328.7z" fill="#dc3c3d"/>
-<text x="677.6864406779661" y="196" font-size="24" fill="#191919" font-weight="700" text-anchor="start">14.0</text>
+<path d="M330 170h351.2a5 5 0 0 1 5 5v26a5 5 0 0 1 -5 5h-351.2z" fill="#dc3c3d"/>
+<text x="700.1883306116936" y="196" font-size="24" fill="#191919" font-weight="700" text-anchor="start">15.5</text>
 <text x="312" y="251" font-size="17" fill="#191919" font-weight="700" text-anchor="end">1 proxy</text>
 <text x="312" y="271" font-size="14" fill="#666666" font-weight="400" text-anchor="end">Envoy, least request</text>
-<path d="M330 236h106.2a5 5 0 0 1 5 5v26a5 5 0 0 1 -5 5h-106.2z" fill="#dc3c3d"/>
-<text x="455.2288135593221" y="262" font-size="24" fill="#191919" font-weight="700" text-anchor="start">4.7</text>
+<path d="M330 236h139.5a5 5 0 0 1 5 5v26a5 5 0 0 1 -5 5h-139.5z" fill="#dc3c3d"/>
+<text x="488.47151938813624" y="262" font-size="24" fill="#191919" font-weight="700" text-anchor="start">6.3</text>
 <text x="312" y="317" font-size="17" fill="#191919" font-weight="700" text-anchor="end">One shared counter</text>
 <text x="312" y="337" font-size="14" fill="#666666" font-weight="400" text-anchor="end">HAProxy, waits up to 2 seconds</text>
 <path d="M330 302h0.0a0 0 0 0 1 0 0v36a0 0 0 0 1 -0 0h-0.0z" fill="#dc3c3d"/>

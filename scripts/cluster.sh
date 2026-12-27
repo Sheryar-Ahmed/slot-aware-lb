@@ -6,13 +6,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-cluster=slot-aware-lb
+cluster=stop-dropping-requests
 kube() { kubectl --context "kind-$cluster" "$@"; }
 
 up() {
-  docker build -t slot-aware-lb:dev .
+  docker build -t stop-dropping-requests:dev .
   kind create cluster --name "$cluster" --config deploy/kind.yaml --wait 120s
-  kind load docker-image slot-aware-lb:dev --name "$cluster"
+  kind load docker-image stop-dropping-requests:dev --name "$cluster"
   kube apply -k deploy
   if ! kube -n slot-lb wait deployment --all --for=condition=Available --timeout=240s; then
     kube -n slot-lb get pods -o wide

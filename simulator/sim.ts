@@ -3,7 +3,7 @@ import { randomInt, type Rng } from "../shared/rng.ts";
 
 export type Routing =
   | { kind: "random" }
-  /** Compare `choices` random pods. Each proxy counts only the requests it sent itself. */
+  /** Compare `choices` random pods, possibly the same one twice. Each proxy counts only the requests it sent itself. */
   | { kind: "least-request"; proxies: number; choices: number }
   /** One balancer that sees every pod's slots. */
   | { kind: "slot-aware" };
@@ -152,11 +152,9 @@ export function simulate(
     if (routing.kind === "slot-aware") return lowest(active, rng);
     let best = randomInt(rng, pods);
     const counts = sentBy[proxy]!;
-    const seen = new Set([best]);
-    while (seen.size < Math.min(routing.choices, pods)) {
+    // Envoy draws each candidate independently, so it can compare a pod with itself.
+    for (let n = 1; n < routing.choices; n++) {
       const other = randomInt(rng, pods);
-      if (seen.has(other)) continue;
-      seen.add(other);
       if (counts[other]! < counts[best]!) best = other;
     }
     return best;

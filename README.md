@@ -6,9 +6,20 @@
 
 ## Did it work?
 
-![Refused out of every 100 requests: random pod 17.6, 8 proxies 14, 1 proxy 4.7, one shared counter 0](media/results.svg)
+![Refused out of every 100 requests: random pod 18.3, 8 proxies 15.5, 1 proxy 6.3, one shared counter 0](media/results.svg)
 
-Same pods, same requests, measured on a real Kubernetes cluster. These are early numbers from 2 runs. The full benchmark is running.
+Same pods, same requests, measured on a real Kubernetes cluster. The full benchmark is 120 runs: 6 approaches, 4 load levels, 5 repeats.
+
+**The catch:** at 85% load, the slowest 1% waited about half a second or more for a slot. At 110% load there is more work than slots, so 9.4% was refused. No load balancer can fix that.
+
+<details>
+<summary>All six approaches at every load level</summary>
+
+![Refused requests by load and approach](results/full-2026-12-27/chart.svg)
+
+[Full report](results/full-2026-12-27/report.md)
+
+</details>
 
 ## What goes wrong
 
@@ -25,11 +36,11 @@ Look at proxy A. It never sent anything to pod 1, so its count says 0. But proxi
 | Try this | What happens |
 |---|---|
 | Kubernetes default | Picks a pod at random. It never looks at how busy the pod is |
-| "Least request" setting | Picks the less busy of two random pods, but each proxy uses only its own count |
+| "Least request" setting | Picks two pods at random and takes the less busy one. Each proxy uses only its own count |
 | Buy more pods | Works, but you pay for slots that sit empty |
 | A queue inside each pod | Fewer errors, but people wait at one pod while another is free |
 
-Google Cloud's load balancer is built this way too. It is a [pool of proxies](https://cloud.google.com/load-balancing/docs/proxy-only-subnets) that grows with your traffic, and its least request setting [compares two random pods](https://cloud.google.com/load-balancing/docs/backend-service). The numbers above come from Envoy, not from Google's own load balancer.
+Google Cloud's load balancer is built this way too. It is a [pool of proxies](https://cloud.google.com/load-balancing/docs/proxy-only-subnets) that grows with your traffic, and its least request setting [compares two random pods](https://cloud.google.com/load-balancing/docs/backend-service). The numbers above come from Envoy, not from Google's own load balancer. Envoy also has a mode that checks every pod. That is not tested here.
 
 ## What works
 
@@ -73,15 +84,16 @@ npm run cluster:down
 
 ## Can you trust these numbers?
 
-- **Real proxies on a real cluster.** The results chart is measured. The step-by-step pictures are a small example with made-up counts.
-- **Predicted first.** A simulator predicted every result in the chart, and they all landed in the expected range.
-- **Rules before results.** The [pass rules](docs/method.md) for the full benchmark were published before any full run.
-- **Still early.** The chart is 2 runs at one load level. The full benchmark, with 4 load levels and 5 repeats, is next.
+- **Rules first.** The [pass rules](docs/method.md) were published before the benchmark ran. All 5 claims held in every repeat.
+- **We got one thing wrong.** Envoy refused more than our simulator predicted. The reason was in Envoy's code: it can pick the same pod twice. [What happened](docs/milestone-3.md)
+- **One rule was too easy.** We say [which one and why](docs/milestone-3.md).
 - **Fake jobs.** Workers wait on a timer. Real jobs also slow each other down, and that is not measured.
+- **The step-by-step pictures** are a small example with made-up counts. The chart is measured.
 
 ## Dig deeper
 
 - [Method and pass rules](docs/method.md)
 - [How the simulator was checked](docs/milestone-1.md)
-- [Kubernetes setup and results](docs/milestone-2.md)
+- [Kubernetes setup](docs/milestone-2.md)
+- [Full benchmark: what held and what did not](docs/milestone-3.md)
 - [The simulator](simulator/sim.ts), [the worker](worker/slots.ts) and [the load runner](load/runner.ts)
