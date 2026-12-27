@@ -1,28 +1,43 @@
 # Your servers have room. So why do they refuse requests?
 
-**Same servers, same traffic. One refuses about 1 in 6 requests. The other refuses none. The only change is how requests are handed out.**
+**Because your load balancer is guessing.** It is really many proxies, and none of them knows what the others sent. Put one shared counter in front of your pods and the guessing stops.
 
-![Two groups of 12 pods get the same requests. Random routing refuses 16 of 115 while pods sit idle. Slot-aware routing refuses none.](media/hero.gif)
+![One request, step by step. Proxy A thinks pod 1 is empty because it sent nothing there. Pod 1 is full, so the request is refused while pod 4 has 3 free slots. With one shared counter, the request goes to pod 4.](media/story.gif)
 
-## The problem
+## Did it work?
 
-Some apps can only do a few things at once: a browser that makes PDFs, a GPU that runs a model, a video converter. Give each copy (a "pod") 4 job slots and it says "busy" to the 5th request.
+![Refused out of every 100 requests: random pod 17.6, 8 proxies 14, 1 proxy 4.7, one shared counter 0](media/results.svg)
 
-Kubernetes doesn't know that. In its usual setup it picks a pod **at random**. Some pods get swamped while others sit idle, and your users see errors.
+Same pods, same requests, measured on a real Kubernetes cluster. These are early numbers from 2 runs. The full benchmark is running.
 
-The usual reaction is to buy more servers. You probably don't need them yet.
+## What goes wrong
 
-## The result
+This is about apps where each pod can only do a few jobs at once: making PDFs in a browser, running an AI model on a GPU, converting video. Here every pod has 4 slots. A 5th job is refused.
 
-![Requests refused at 70% load: random pod 17.6%, slot-aware with a short wait 0%](media/results.svg)
+![Proxy A thinks pod 1 is empty. It is full, so the request is refused.](media/before.svg)
 
-## The fix
+Look at proxy A. It never sent anything to pod 1, so its count says 0. But proxies B and C already filled it.
 
-Send each request to a pod that has room. If every pod is full, wait a moment before giving up.
+**More proxies make it worse.** Each one sees a smaller part of the traffic, so its count means less.
 
-![A request goes to the pod with most room. If all are full it waits up to 2 seconds. Only then is it refused.](media/how-it-works.svg)
+## Things that sound like a fix
 
-In HAProxy, three settings do the work:
+| Try this | What happens |
+|---|---|
+| Kubernetes default | Picks a pod at random. It never looks at how busy the pod is |
+| "Least request" setting | Picks the less busy of two random pods, but each proxy uses only its own count |
+| Buy more pods | Works, but you pay for slots that sit empty |
+| A queue inside each pod | Fewer errors, but people wait at one pod while another is free |
+
+Google Cloud's load balancer is built this way too. It is a [pool of proxies](https://cloud.google.com/load-balancing/docs/proxy-only-subnets) that grows with your traffic, and its least request setting [compares two random pods](https://cloud.google.com/load-balancing/docs/backend-service). The numbers above come from Envoy, not from Google's own load balancer.
+
+## What works
+
+Let the load balancer send everything to HAProxy, and let HAProxy pick the pod. It sees every job, so it knows where there is room.
+
+![One counter sees every job, so it picks pod 4. The request is served.](media/after.svg)
+
+Three settings do the work:
 
 ```
 balance leastconn           # pick the pod with the fewest jobs
@@ -32,26 +47,11 @@ timeout queue 2s            # all full? wait up to 2 seconds
 
 [Full config](deploy/haproxy-queue.cfg)
 
-## The surprise: more proxies made it worse
+## What it costs you
 
-Envoy can also prefer less busy pods. With 1 proxy it refused 4.7%. With 8 proxies it refused 14%, close to random.
-
-![Two proxies each see only their own two requests, while the pod is already full](media/blind-proxies.svg)
-
-## The trade-offs
-
-| Choice | You get | You pay |
-|---|---|---|
-| Random (Kubernetes default) | Nothing to run | Errors while pods sit idle |
-| Let each pod keep its own queue | Few errors, no new parts | People wait at one pod while another is free |
-| Slot-aware, no queue | Almost no errors at 70% load | Errors as soon as every slot is taken |
-| **Slot-aware + short queue** | **Fewest errors** | **Some waits, and one more thing to run** |
-
-Know this before you copy it:
-
-- **One balancer is one point of failure.** Two of them would not share counts. That is not tested here yet.
+- **One HAProxy is one point of failure.** You can run two and give each one half of the slots, but then each sees only half the picture. That is not measured here yet.
 - **The slot number has to be right.** Set it too high and pods overload. Too low and you waste money.
-- **A queue is not extra capacity.** If more work arrives than fits, something has to be refused.
+- **Waiting is not extra capacity.** If more work arrives than fits, something has to be refused.
 - **You may not need this.** If one pod handles hundreds of requests at once, the default is fine.
 
 ## Try it
@@ -73,8 +73,8 @@ npm run cluster:down
 
 ## Can you trust these numbers?
 
-- **Real proxies on a real cluster.** The results chart is measured, not simulated. The animation comes from the simulator.
-- **Predicted first.** A simulator predicted every result, and all of them landed in the expected range.
+- **Real proxies on a real cluster.** The results chart is measured. The step-by-step pictures are a small example with made-up counts.
+- **Predicted first.** A simulator predicted every result in the chart, and they all landed in the expected range.
 - **Rules before results.** The [pass rules](docs/method.md) for the full benchmark were published before any full run.
 - **Still early.** The chart is 2 runs at one load level. The full benchmark, with 4 load levels and 5 repeats, is next.
 - **Fake jobs.** Workers wait on a timer. Real jobs also slow each other down, and that is not measured.
