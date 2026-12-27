@@ -79,6 +79,8 @@ export interface Summary {
   totalP50Ms: number;
   totalP99Ms: number;
   waitP99Ms: number;
+  /** Total time minus the job itself: queueing, wherever it happens, plus overhead. */
+  addedP99Ms: number;
   lagP99Ms: number;
 }
 
@@ -108,6 +110,7 @@ export function summarise(records: readonly RequestRecord[], totalSlots: number,
     totalP50Ms: quantile(total, 0.5),
     totalP99Ms: quantile(total, 0.99),
     waitP99Ms: quantile(served.map((r) => r.waitMs), 0.99),
+    addedP99Ms: quantile(served.map((r) => r.finished - r.due - r.ms), 0.99),
     lagP99Ms: quantile(measured.map((r) => r.sent - r.due), 0.99),
   };
 }
@@ -117,11 +120,25 @@ export interface WorkerTotals {
   refused: number;
 }
 
+/** Room for work that spills over the edges of the measured window. */
+export const FLOOR_SLACK = 0.02;
+
+/** Share of these exact jobs that cannot fit into the slots, whatever the approach. */
+export function refusalFloor(jobs: readonly Job[], totalSlots: number, warmupMs: number, durationMs: number): number {
+  const work = jobs.filter((j) => j.at >= warmupMs).reduce((sum, j) => sum + j.ms, 0);
+  const offered = work / (totalSlots * (durationMs - warmupMs));
+  return Math.max(0, 1 - 1 / offered);
+}
+
 export interface Expected {
   /** How many different workers must have answered. */
   workers?: number;
   /** False when a 503 can only mean a fault, because this proxy never refuses. */
   proxyRefuses?: boolean;
+  /** Busiest 10 s of the machine, from 0 to 1. */
+  cpuPeak?: number;
+  /** Smallest share that has to be refused, because the work does not fit. */
+  floor?: number;
 }
 
 /** Reasons to throw a run away. An empty list means it counts. */
@@ -141,6 +158,12 @@ export function invalidReasons(
   if (expected.proxyRefuses === true && summary.refusedByWorker > 0) {
     // Not a fault to discard: it means the proxy overfilled a worker, which is a finding.
     console.warn(`note: workers refused ${summary.refusedByWorker} requests the proxy should have held back`);
+  }
+  if (expected.cpuPeak !== undefined && expected.cpuPeak > 0.8) {
+    reasons.push(`machine CPU reached ${percent(expected.cpuPeak, 0)}`);
+  }
+  if (expected.floor !== undefined && summary.refusedShare < expected.floor - FLOOR_SLACK) {
+    reasons.push(`refused ${percent(summary.refusedShare)}, below the possible minimum of ${percent(expected.floor)}`);
   }
   const seen = new Set(records.map((r) => r.worker).filter(Boolean)).size;
   if (expected.workers !== undefined && seen !== expected.workers) {
