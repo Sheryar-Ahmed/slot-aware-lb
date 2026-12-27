@@ -58,3 +58,7 @@ Discarded runs are listed with the reason.
 - The minimum refusal share is calculated from the jobs in each run, because random jobs do not add up to exactly 110%. A run is discarded if it refuses over 2 percentage points less than that. In 300 simulated runs, the largest dip caused by the edges of the measured window was 1 point.
 - All six approaches for one load and one seed run on the same machine, in shuffled order.
 - A run is also discarded if a request fails without a clear answer, if a proxy that never refuses returns a 503, or if some workers got no requests.
+
+## Note added after the full run
+
+2026-12-28. The simulator now lets a proxy draw the same pod twice, as Envoy does. This changes later predictions for B1 and B8. The published report keeps the predictions made before the run. See [milestone 3](milestone-3.md).

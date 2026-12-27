@@ -11,7 +11,7 @@ spec:
       automountServiceAccountToken: false
       containers:
         - name: bench
-          image: slot-aware-lb:dev
+          image: stop-dropping-requests:dev
           imagePullPolicy: Never
           command: [sh, -c, "node load/probe-service.ts && node load/cluster.ts"]
           env:

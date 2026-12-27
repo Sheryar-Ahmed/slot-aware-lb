@@ -44,6 +44,18 @@ test("least request gets worse when proxies do not share counts", () => {
   assert.ok(refusedShare("B8", 0.7) > 2 * refusedShare("B1", 0.7));
 });
 
+test("a proxy can draw the same pod twice, as Envoy does", () => {
+  // Pod 0 is full. With two different pods to compare, the free one would always win.
+  const fill = Array.from({ length: 2 }, (_, i) => job(i, i, 10_000));
+  let refused = 0;
+  for (let seed = 0; seed < 400; seed++) {
+    const outcomes = simulate([...fill, job(2, 2, 10)], { pods: 2, slots: 2 }, APPROACHES.B1, createRng(seed));
+    const first = outcomes.slice(0, 2);
+    if (first.every((o) => o.pod === first[0]!.pod) && !outcomes[2]!.served) refused += 1;
+  }
+  assert.ok(refused > 0);
+});
+
 const job = (id: number, at: number, ms: number): Job => ({ id, at, ms });
 const tiny = { pods: 1, slots: 1 };
 

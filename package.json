@@ -1,5 +1,5 @@
 {
-  "name": "slot-aware-lb",
+  "name": "stop-dropping-requests",
   "version": "0.1.0",
   "private": true,
   "description": "Why a service with free capacity still refuses work, and what stops it",

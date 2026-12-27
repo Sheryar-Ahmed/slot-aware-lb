@@ -8,13 +8,11 @@ import { renderAfter, renderBefore, renderStory } from "./story.ts";
 const here = (name: string): URL => new URL(name, import.meta.url);
 
 interface Results {
-  results: { approach: string; load: number; summary: { refusedShare: number } }[];
+  runs: { approach: string; load: number; summary: { refusedShare: number }; invalid: string[] }[];
 }
-const RUNS = ["cluster-smoke-2026-12-27", "cluster-smoke-2026-12-27-second"].map(
-  (dir) => JSON.parse(readFileSync(here(`../results/${dir}/summary.json`), "utf8")) as Results,
-);
+const { runs } = JSON.parse(readFileSync(here("../results/full-2026-12-27/runs.json"), "utf8")) as Results;
 const measured = (approach: string): number =>
-  100 * mean(RUNS.flatMap((r) => r.results).filter((r) => r.approach === approach && r.load === 0.7).map((r) => r.summary.refusedShare));
+  100 * mean(runs.filter((r) => r.approach === approach && r.load === 0.7 && r.invalid.length === 0).map((r) => r.summary.refusedShare));
 
 const bars: Bar[] = [
   { name: "Pick a pod at random", detail: "the Kubernetes default", refused: measured("A") },
@@ -25,5 +23,5 @@ const bars: Bar[] = [
 
 writeFileSync(here("before.svg"), renderBefore());
 writeFileSync(here("after.svg"), renderAfter());
-writeFileSync(here("results.svg"), renderBars(bars, "Refused, out of every 100 requests", "Lower is better. 12 pods with 70% of their slots needed. Same requests for everyone."));
+writeFileSync(here("results.svg"), renderBars(bars, "Refused, out of every 100 requests", "Lower is better. Average of 5 runs with 70% of all slots needed. Same requests for everyone."));
 console.log(await renderStory(fileURLToPath(here("story.gif"))));

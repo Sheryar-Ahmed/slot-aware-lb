@@ -24,6 +24,8 @@ Refused requests from the simulator: 12 pods, 4 slots each, jobs averaging 1.5 s
 
 At 110% load, any approach must refuse about 9.1% over a long run, because the work does not fit. D shows slightly less because each run is finite.
 
+Added on 2026-12-28: these are the original predictions. The full benchmark showed that B1 and B8 were slightly too low, and the simulator has been corrected since, so `npm run sim` now prints higher numbers for those two. See [milestone 3](milestone-3.md).
+
 A and C also agree with the Erlang B formula from queueing theory, and the tests check this.
 
 ## Measured locally
