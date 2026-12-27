@@ -1,0 +1,58 @@
+# The full benchmark in docs/method.md: 6 approaches x 4 loads x 5 seeds, 5 minutes each.
+# Started by hand. Each job runs all six approaches on one machine, so they are compared fairly.
+name: Full benchmark
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    name: load ${{ matrix.load }}, seed ${{ matrix.seed }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        load: ["0.5", "0.7", "0.85", "1.1"]
+        seed: ["1", "2", "3", "4", "5"]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start cluster
+        run: bash scripts/cluster.sh up
+      - name: Run all approaches
+        run: bash scripts/cluster.sh bench LOADS=${{ matrix.load }} SEEDS=${{ matrix.seed }} DURATION_S=300 WARMUP_S=60 STRICT=false
+      - name: Extract results
+        run: |
+          mkdir -p shard
+          grep '^RESULT_JSON ' results/cluster.log | cut -d ' ' -f 2- > "shard/load-${{ matrix.load }}-seed-${{ matrix.seed }}.json"
+          test -s shard/*.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shard-${{ matrix.load }}-${{ matrix.seed }}
+          path: shard/
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: log-${{ matrix.load }}-${{ matrix.seed }}
+          path: results/cluster.log
+          if-no-files-found: ignore
+  report:
+    needs: run
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          path: shards
+          merge-multiple: true
+      - run: node load/report.ts shards full >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: full-benchmark
+          path: full/

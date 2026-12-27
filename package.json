@@ -12,6 +12,7 @@
     "typecheck": "tsc",
     "sim": "node simulator/cli.ts",
     "bench:local": "node load/local.ts",
+    "report": "node load/report.ts",
     "cluster:up": "bash scripts/cluster.sh up",
     "cluster:bench": "bash scripts/cluster.sh bench",
     "cluster:down": "bash scripts/cluster.sh down"
