@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" font-family="'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif" role="img" aria-label="One counter sees every job, so it picks pod 4. The request is served.">
+<rect width="900" height="540" rx="12" fill="#ffffff"/>
+<rect x="118" y="24" width="250" height="426" rx="14" fill="#f6f7f9" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="243" y="51" font-size="17" fill="#191919" font-weight="700" text-anchor="middle">Cloud load balancer</text>
+<polyline points="46.0,122.0 350.0,122.0 432.0,246.0 622.0,246.0 688.0,393.0" fill="none" stroke="#191919" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+<rect x="136" y="66" width="214" height="112" rx="10" fill="#ffffff"/>
+<g opacity="0.45">
+<rect x="136" y="66" width="214" height="112" rx="10" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<circle cx="156" cy="87" r="7" fill="#257de0"/>
+<text x="170" y="92" font-size="16" fill="#191919" font-weight="700" text-anchor="start">Proxy A</text>
+<text x="150" y="116" font-size="13" fill="#666666" font-weight="400" text-anchor="start">“What I have sent:”</text>
+<text x="168" y="138" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 1</text>
+<text x="168" y="163" font-size="22" fill="#257de0" font-weight="700" text-anchor="middle">0</text>
+<text x="218" y="138" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 2</text>
+<text x="218" y="163" font-size="22" fill="#257de0" font-weight="700" text-anchor="middle">2</text>
+<text x="268" y="138" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 3</text>
+<text x="268" y="163" font-size="22" fill="#257de0" font-weight="700" text-anchor="middle">1</text>
+<text x="318" y="138" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 4</text>
+<text x="318" y="163" font-size="22" fill="#257de0" font-weight="700" text-anchor="middle">1</text>
+</g>
+<rect x="136" y="190" width="214" height="112" rx="10" fill="#ffffff"/>
+<g opacity="0.45">
+<rect x="136" y="190" width="214" height="112" rx="10" fill="#ffffff" stroke="#f47230" stroke-width="2"/>
+<circle cx="156" cy="211" r="7" fill="#f47230"/>
+<text x="170" y="216" font-size="16" fill="#191919" font-weight="700" text-anchor="start">Proxy B</text>
+<text x="150" y="240" font-size="13" fill="#666666" font-weight="400" text-anchor="start">“What I have sent:”</text>
+<text x="168" y="262" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 1</text>
+<text x="168" y="287" font-size="22" fill="#f47230" font-weight="700" text-anchor="middle">2</text>
+<text x="218" y="262" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 2</text>
+<text x="218" y="287" font-size="22" fill="#f47230" font-weight="700" text-anchor="middle">1</text>
+<text x="268" y="262" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 3</text>
+<text x="268" y="287" font-size="22" fill="#f47230" font-weight="700" text-anchor="middle">0</text>
+<text x="318" y="262" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 4</text>
+<text x="318" y="287" font-size="22" fill="#f47230" font-weight="700" text-anchor="middle">0</text>
+</g>
+<rect x="136" y="314" width="214" height="112" rx="10" fill="#ffffff"/>
+<g opacity="0.45">
+<rect x="136" y="314" width="214" height="112" rx="10" fill="#ffffff" stroke="#6a4ce2" stroke-width="2"/>
+<circle cx="156" cy="335" r="7" fill="#6a4ce2"/>
+<text x="170" y="340" font-size="16" fill="#191919" font-weight="700" text-anchor="start">Proxy C</text>
+<text x="150" y="364" font-size="13" fill="#666666" font-weight="400" text-anchor="start">“What I have sent:”</text>
+<text x="168" y="386" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 1</text>
+<text x="168" y="411" font-size="22" fill="#6a4ce2" font-weight="700" text-anchor="middle">2</text>
+<text x="218" y="386" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 2</text>
+<text x="218" y="411" font-size="22" fill="#6a4ce2" font-weight="700" text-anchor="middle">0</text>
+<text x="268" y="386" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 3</text>
+<text x="268" y="411" font-size="22" fill="#6a4ce2" font-weight="700" text-anchor="middle">1</text>
+<text x="318" y="386" font-size="12" fill="#666666" font-weight="400" text-anchor="middle">pod 4</text>
+<text x="318" y="411" font-size="22" fill="#6a4ce2" font-weight="700" text-anchor="middle">0</text>
+</g>
+<rect x="432" y="172" width="190" height="148" rx="12" fill="#191919"/>
+<text x="527" y="202" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">One shared counter</text>
+<text x="527" y="222" font-size="13" fill="#c2c2c2" font-weight="400" text-anchor="middle">(HAProxy)</text>
+<text x="461" y="254" font-size="12" fill="#c2c2c2" font-weight="400" text-anchor="middle">pod 1</text>
+<text x="461" y="282" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+<text x="505" y="254" font-size="12" fill="#c2c2c2" font-weight="400" text-anchor="middle">pod 2</text>
+<text x="505" y="282" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<text x="549" y="254" font-size="12" fill="#c2c2c2" font-weight="400" text-anchor="middle">pod 3</text>
+<text x="549" y="282" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="593" y="254" font-size="12" fill="#c2c2c2" font-weight="400" text-anchor="middle">pod 4</text>
+<text x="593" y="282" font-size="24" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<text x="527" y="306" font-size="12" fill="#c2c2c2" font-weight="400" text-anchor="middle">jobs running now</text>
+<rect x="688" y="30" width="190" height="90" rx="10" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="704" y="58" font-size="16" fill="#191919" font-weight="700" text-anchor="start">Pod 1</text>
+<text x="864" y="58" font-size="14" fill="#dc3c3d" font-weight="600" text-anchor="end">full</text>
+<rect x="704" y="74" width="30" height="30" rx="6" fill="#f47230" stroke="#f47230" stroke-width="1.5"/>
+<rect x="742" y="74" width="30" height="30" rx="6" fill="#f47230" stroke="#f47230" stroke-width="1.5"/>
+<rect x="780" y="74" width="30" height="30" rx="6" fill="#6a4ce2" stroke="#6a4ce2" stroke-width="1.5"/>
+<rect x="818" y="74" width="30" height="30" rx="6" fill="#6a4ce2" stroke="#6a4ce2" stroke-width="1.5"/>
+<rect x="688" y="136" width="190" height="90" rx="10" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="704" y="164" font-size="16" fill="#191919" font-weight="700" text-anchor="start">Pod 2</text>
+<text x="864" y="164" font-size="14" fill="#006c10" font-weight="600" text-anchor="end">1 free</text>
+<rect x="704" y="180" width="30" height="30" rx="6" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<rect x="742" y="180" width="30" height="30" rx="6" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<rect x="780" y="180" width="30" height="30" rx="6" fill="#f47230" stroke="#f47230" stroke-width="1.5"/>
+<rect x="818" y="180" width="30" height="30" rx="6" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="688" y="242" width="190" height="90" rx="10" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5"/>
+<text x="704" y="270" font-size="16" fill="#191919" font-weight="700" text-anchor="start">Pod 3</text>
+<text x="864" y="270" font-size="14" fill="#006c10" font-weight="600" text-anchor="end">2 free</text>
+<rect x="704" y="286" width="30" height="30" rx="6" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<rect x="742" y="286" width="30" height="30" rx="6" fill="#6a4ce2" stroke="#6a4ce2" stroke-width="1.5"/>
+<rect x="780" y="286" width="30" height="30" rx="6" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="818" y="286" width="30" height="30" rx="6" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="688" y="348" width="190" height="90" rx="10" fill="#ffffff" stroke="#006c10" stroke-width="4"/>
+<text x="704" y="376" font-size="16" fill="#191919" font-weight="700" text-anchor="start">Pod 4</text>
+<text x="864" y="376" font-size="14" fill="#006c10" font-weight="600" text-anchor="end">2 free</text>
+<rect x="704" y="392" width="30" height="30" rx="6" fill="#257de0" stroke="#257de0" stroke-width="1.5"/>
+<rect x="742" y="392" width="30" height="30" rx="6" fill="#191919" stroke="#191919" stroke-width="1.5"/>
+<rect x="780" y="392" width="30" height="30" rx="6" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="818" y="392" width="30" height="30" rx="6" fill="#ffffff" stroke="#c2c2c2" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="46" y="96" font-size="13" fill="#666666" font-weight="400" text-anchor="middle">request</text>
+<circle cx="688" cy="393" r="17" fill="#006c10" stroke="#ffffff" stroke-width="3"/><path d="M-6 0L-2 5L7 -5" transform="translate(688 393)" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="450" y="504" font-size="21" fill="#191919" font-weight="600" text-anchor="middle">One counter sees every job, so it picks pod 4. The request is served.</text>
+</svg>
