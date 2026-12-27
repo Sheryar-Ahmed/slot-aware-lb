@@ -13,9 +13,9 @@ The first version of the second check compared each run with the range that chan
 
 | Question | Answer | Basis |
 |---|---|---|
-| Does kube-proxy balance connections or requests? | Connections. A pod is picked when a client connects | [Kubernetes docs](https://kubernetes.io/docs/reference/networking/virtual-ips/). To be confirmed on a cluster |
-| How is queueing turned off in HAProxy for C? | Refuse the request when `be_conn_free` is 0, before it can queue. `maxqueue` must be set too, otherwise `be_conn_free` returns -1 | [HAProxy manual](https://docs.haproxy.org/3.2/configuration.html). Not tested |
-| Do Envoy replicas share request counts? | **Still open.** The docs call circuit breaking "not coordinated", but the pages read do not say this about request counts | Measure in milestone 2: B1 against B8 |
+| Does kube-proxy balance connections or requests? | Connections. A pod is picked when a client connects | [Kubernetes docs](https://kubernetes.io/docs/reference/networking/virtual-ips/). Confirmed on a cluster in [milestone 2](milestone-2.md) |
+| How is queueing turned off in HAProxy for C? | Refuse the request when `be_conn_free` is 0, before it can queue. `maxqueue` must be set too, otherwise `be_conn_free` returns -1 | [HAProxy manual](https://docs.haproxy.org/3.2/configuration.html). Works on a cluster in [milestone 2](milestone-2.md) |
+| Do Envoy replicas share request counts? | Apparently not. The docs call circuit breaking "not coordinated", but the pages read do not say this about request counts | Measured in [milestone 2](milestone-2.md): B8 behaves as if they do not |
 
 For A and E on Kubernetes, the runner will open a new connection for each request. Otherwise a reused connection would stick to one pod.
 

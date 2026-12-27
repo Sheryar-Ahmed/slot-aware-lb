@@ -2,7 +2,22 @@
 
 Some services can only do a few things at once, such as a browser renderer with 4 tabs. Each pod has a fixed number of slots and refuses work when they are full. This project measures why such a service refuses requests while most of its slots are free, and what stops it.
 
-**Status:** milestone 2, in progress. The worker, simulator and local benchmark work. The Kubernetes setup for all six approaches is written but has never run, so there are no Kubernetes, Envoy or HAProxy results yet.
+**Status:** all six approaches run on Kubernetes and pass a smoke test. The full benchmark, with four load levels and five repeats, has not run yet.
+
+## First results on Kubernetes
+
+One run at 70% load, with the same 1,344 requests sent through each approach:
+
+| Approach | Refused | Predicted |
+|---|---|---|
+| A. Kubernetes Service (random) | 17.19% | 16.48% |
+| B8. Envoy least request, 8 replicas | 14.43% | 13.19% |
+| B1. Envoy least request, 1 replica | 4.24% | 3.85% |
+| E. Random, 2 s queue in each pod | 1.12% | 1.70% |
+| C. HAProxy, slot-aware, no queue | 0.07% | 0.07% |
+| D. HAProxy, slot-aware, 2 s shared queue | 0.00% | 0.00% |
+
+A refused 231 requests, each one while another pod had a free slot. This is a single run, so it shows that the setup works. It is not the final result. Details are in [milestone 2](docs/milestone-2.md).
 
 ## Predictions
 
@@ -21,7 +36,7 @@ At 110% load, any approach must refuse about 9.1% over a long run, because the w
 
 A and C also agree with the Erlang B formula from queueing theory, and the tests check this.
 
-## Measured so far
+## Measured locally
 
 Real workers over HTTP on one laptop, with the load runner picking a random worker:
 
