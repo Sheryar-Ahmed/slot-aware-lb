@@ -16,13 +16,15 @@ Refused requests from the simulator: 12 pods, 4 slots each, jobs averaging 1.5 s
 | Approach | 50% load | 70% | 85% | 110% |
 |---|---|---|---|---|
 | A. Random pod, no queue | 9.50% | 18.44% | 24.98% | 34.71% |
-| B1. Least request, 1 proxy | 0.99% | 6.50% | 13.54% | 25.78% |
-| B8. Least request, 8 proxies | 6.81% | 15.38% | 22.23% | 32.70% |
+| B1. Least request, 1 proxy | 0.53% | 5.57% | 12.58% | 25.15% |
+| B8. Least request, 8 proxies | 6.61% | 15.18% | 22.03% | 32.53% |
 | C. Slot-aware, no queue | 0.00% | 0.36% | 3.58% | 16.18% |
 | D. Slot-aware, 2 s shared queue | 0.00% | 0.00% | 0.00% | 8.96% |
 | E. Random pod, 2 s queue in each pod | 0.50% | 2.50% | 5.87% | 15.60% |
 
 At 110% load, any approach must refuse about 9.1% over a long run, because the work does not fit. D shows slightly less because each run is finite.
+
+Added on 2026-12-28: these are the original predictions. The full benchmark showed that B1 and B8 were slightly too low, and the simulator has been corrected since, so `npm run sim` now prints higher numbers for those two. See [milestone 3](milestone-3.md).
 
 A and C also agree with the Erlang B formula from queueing theory, and the tests check this.
 
