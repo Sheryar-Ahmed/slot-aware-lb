@@ -1,0 +1,176 @@
+{
+  "settings": {
+    "pods": 12,
+    "slots": 4,
+    "meanMs": 1500,
+    "sigma": 0.9,
+    "maxMs": 8000,
+    "durationMs": 75000,
+    "warmupMs": 15000,
+    "node": "v22.24.0"
+  },
+  "results": [
+    {
+      "approach": "D",
+      "load": 0.7,
+      "seed": 1,
+      "summary": {
+        "requests": 1344,
+        "served": 1344,
+        "refusedByWorker": 0,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0,
+        "missedCapacityShare": 0,
+        "totalP50Ms": 962.7121397440278,
+        "totalP99Ms": 7546.218130172314,
+        "waitP99Ms": 0,
+        "lagP99Ms": 0.6990639584837481
+      },
+      "predicted": {
+        "mean": 0,
+        "range": [
+          0,
+          0
+        ]
+      },
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "B1",
+      "load": 0.7,
+      "seed": 1,
+      "summary": {
+        "requests": 1344,
+        "served": 1287,
+        "refusedByWorker": 57,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.04241071428571429,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 963.2876888453247,
+        "totalP99Ms": 7797.821954332307,
+        "waitP99Ms": 0,
+        "lagP99Ms": 0.718829316108895
+      },
+      "predicted": {
+        "mean": 0.03850372023809522,
+        "range": [
+          0.024553571428571428,
+          0.05133928571428571
+        ]
+      },
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "E",
+      "load": 0.7,
+      "seed": 1,
+      "summary": {
+        "requests": 1344,
+        "served": 1329,
+        "refusedByWorker": 15,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.011160714285714286,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 1217.9723905296705,
+        "totalP99Ms": 7462.660285167622,
+        "waitP99Ms": 1746,
+        "lagP99Ms": 0.6304015655950934
+      },
+      "predicted": {
+        "mean": 0.017017113095238148,
+        "range": [
+          0.002976190476190476,
+          0.03571428571428571
+        ]
+      },
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "B8",
+      "load": 0.7,
+      "seed": 1,
+      "summary": {
+        "requests": 1344,
+        "served": 1150,
+        "refusedByWorker": 194,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.14434523809523808,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 930.7581353101195,
+        "totalP99Ms": 7298.079867364817,
+        "waitP99Ms": 0,
+        "lagP99Ms": 0.7392249585100217
+      },
+      "predicted": {
+        "mean": 0.13185714285714276,
+        "range": [
+          0.10863095238095238,
+          0.15550595238095238
+        ]
+      },
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "A",
+      "load": 0.7,
+      "seed": 1,
+      "summary": {
+        "requests": 1344,
+        "served": 1113,
+        "refusedByWorker": 231,
+        "refusedByProxy": 0,
+        "errors": 0,
+        "refusedShare": 0.171875,
+        "missedCapacityShare": 1,
+        "totalP50Ms": 967.1750111038709,
+        "totalP99Ms": 7796.524429332261,
+        "waitP99Ms": 0,
+        "lagP99Ms": 0.68771648548136
+      },
+      "predicted": {
+        "mean": 0.16481919642857146,
+        "range": [
+          0.13541666666666666,
+          0.18898809523809523
+        ]
+      },
+      "withinRange": true,
+      "invalid": []
+    },
+    {
+      "approach": "C",
+      "load": 0.7,
+      "seed": 1,
+      "summary": {
+        "requests": 1344,
+        "served": 1343,
+        "refusedByWorker": 0,
+        "refusedByProxy": 1,
+        "errors": 0,
+        "refusedShare": 0.000744047619047619,
+        "missedCapacityShare": 0,
+        "totalP50Ms": 964.0749358453686,
+        "totalP99Ms": 7544.737272172333,
+        "waitP99Ms": 0,
+        "lagP99Ms": 0.703294726794411
+      },
+      "predicted": {
+        "mean": 0.0007440476190476347,
+        "range": [
+          0.000744047619047619,
+          0.000744047619047619
+        ]
+      },
+      "withinRange": true,
+      "invalid": []
+    }
+  ]
+}
