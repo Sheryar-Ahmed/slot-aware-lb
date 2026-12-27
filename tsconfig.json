@@ -14,5 +14,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["shared", "simulator", "worker", "load", "test"]
+  "include": ["media", "shared", "simulator", "worker", "load", "test"]
 }

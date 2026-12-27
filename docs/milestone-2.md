@@ -42,6 +42,8 @@ One seed at one load is a check that the system works. It is not a result to pub
 
 Numbers: [summary.json](../results/cluster-smoke-2026-12-27/summary.json).
 
+A second run with the same requests gave the same ranking: A 17.93%, B8 13.47%, B1 5.06%, E 1.71%, C 0.07% and D 0.00% ([summary.json](../results/cluster-smoke-2026-12-27-second/summary.json)).
+
 - **C refused one request,** when all 48 slots were busy. Every refusal in A, B1, B8 and E happened while another pod had a free slot.
 - **Envoy replicas appear to count separately.** B8 landed in the range predicted for proxies that do not share counts, and refused over three times as much as B1.
 - **A Service picks a pod per connection.** 60 requests on one reused connection reached 1 pod. On new connections they reached all 12.
