@@ -2,7 +2,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { mean } from "../shared/stats.ts";
 import { renderBars, type Bar } from "./bars.ts";
-import { renderAfter, renderBefore, renderStory } from "./story.ts";
+import { renderFlow } from "./flow.ts";
+import { renderAfter, renderBefore } from "./story.ts";
 
 /** Rebuilds every picture in the README: npm run media */
 const here = (name: string): URL => new URL(name, import.meta.url);
@@ -24,4 +25,4 @@ const bars: Bar[] = [
 writeFileSync(here("before.svg"), renderBefore());
 writeFileSync(here("after.svg"), renderAfter());
 writeFileSync(here("results.svg"), renderBars(bars, "Refused, out of every 100 requests", "Lower is better. Average of 5 runs with 70% of all slots needed. Same requests for everyone."));
-console.log(await renderStory(fileURLToPath(here("story.gif"))));
+console.log(await renderFlow(fileURLToPath(here("flow.gif"))));
