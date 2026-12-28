@@ -2,7 +2,7 @@
 
 **Because your load balancer is guessing.** It is really many proxies, and none of them knows what the others sent. Put one shared counter in front of your pods and the guessing stops.
 
-![One request, step by step. Proxy A thinks pod 1 is empty because it sent nothing there. Pod 1 is full, so the request is refused while pod 4 has 3 free slots. With one shared counter, the request goes to pod 4.](media/story.gif)
+![Requests flow through three proxies that count separately, and some are refused by a full pod while other pods have free slots. Then one shared counter takes over and every request finds a free slot.](media/flow.gif)
 
 ## Did it work?
 
@@ -88,7 +88,7 @@ npm run cluster:down
 - **We got one thing wrong.** Envoy refused more than our simulator predicted. The reason was in Envoy's code: it can pick the same pod twice. [What happened](docs/milestone-3.md)
 - **One rule was too easy.** We say [which one and why](docs/milestone-3.md).
 - **Fake jobs.** Workers wait on a timer. Real jobs also slow each other down, and that is not measured.
-- **The step-by-step pictures** are a small example with made-up counts. The chart is measured.
+- **The animation and diagrams** are small examples, picked to show the problem clearly. The charts are measured.
 
 ## Dig deeper
 

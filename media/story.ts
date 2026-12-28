@@ -1,8 +1,7 @@
-import sharp from "sharp";
 import { COLOR, svg, text } from "./style.ts";
 
 /**
- * One request, followed step by step. The numbers are a small fixed example,
+ * One request, before and after the fix. The numbers are a small fixed example,
  * chosen so that every count in the picture adds up.
  */
 const WIDTH = 900;
@@ -35,17 +34,12 @@ interface Point {
 
 interface Scene {
   caption: string;
-  step?: string;
-  /** Where the request is now. */
-  request?: Point;
   /** Lines the request has travelled. */
   trail?: Point[];
   counter?: boolean;
   /** Proxy A's wrong count for pod 1 is circled. */
   circleZero?: boolean;
-  circleBox?: boolean;
   refused?: boolean;
-  pointAtFree?: boolean;
   served?: boolean;
 }
 
@@ -61,7 +55,7 @@ export function drawScene(scene: Scene): string {
   const out: string[] = [];
 
   out.push(
-    `<rect x="${BOX.x}" y="${BOX.y}" width="${BOX.width}" height="${BOX.height}" rx="14" fill="${COLOR.panel}" stroke="${scene.circleBox ? COLOR.ink : COLOR.line}" stroke-width="${scene.circleBox ? 3 : 1.5}"/>`,
+    `<rect x="${BOX.x}" y="${BOX.y}" width="${BOX.width}" height="${BOX.height}" rx="14" fill="${COLOR.panel}" stroke="${COLOR.line}" stroke-width="1.5"/>`,
     text(BOX.x + BOX.width / 2, BOX.y + 27, "Cloud load balancer", { size: 17, weight: 700, anchor: "middle" }),
   );
   // Drawn before the cards, so the line passes behind them and never crosses a number.
@@ -106,7 +100,7 @@ export function drawScene(scene: Scene): string {
     const y = POD.y + pod * POD.step;
     const full = inPod(pod) === SLOTS;
     const alert = pod === 0 && scene.refused;
-    const good = pod === 3 && (scene.pointAtFree || scene.served);
+    const good = pod === 3 && scene.served;
     out.push(
       `<rect x="${POD.x}" y="${y}" width="${POD.width}" height="${POD.height}" rx="10" fill="${COLOR.card}" stroke="${alert ? COLOR.red : good ? COLOR.green : COLOR.line}" stroke-width="${alert || good ? 4 : 1.5}"/>`,
       text(POD.x + 16, y + 28, `Pod ${pod + 1}`, { size: 16, weight: 700 }),
@@ -133,18 +127,8 @@ export function drawScene(scene: Scene): string {
     `<circle cx="${at.x}" cy="${at.y}" r="17" fill="${color}" stroke="${COLOR.card}" stroke-width="3"/><path d="${mark}" transform="translate(${at.x} ${at.y})" fill="none" stroke="${COLOR.card}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
   if (scene.refused) out.push(badge(podIn(0), COLOR.red, "M-5 -5L5 5M5 -5L-5 5"));
   else if (scene.served) out.push(badge(podIn(3), COLOR.green, "M-6 0L-2 5L7 -5"));
-  else {
-    const at = scene.request ?? START;
-    out.push(`<circle cx="${at.x.toFixed(1)}" cy="${at.y.toFixed(1)}" r="12" fill="${COLOR.ink}" stroke="${COLOR.card}" stroke-width="3"/>`);
-  }
 
-  if (scene.step) {
-    out.push(
-      `<circle cx="42" cy="498" r="19" fill="${COLOR.ink}"/>`,
-      text(42, 505, scene.step, { size: 19, weight: 700, fill: COLOR.card, anchor: "middle" }),
-      text(76, 506, scene.caption, { size: 23, weight: 600 }),
-    );
-  } else out.push(text(WIDTH / 2, 504, scene.caption, { size: 21, weight: 600, anchor: "middle" }));
+  out.push(text(WIDTH / 2, 504, scene.caption, { size: 21, weight: 600, anchor: "middle" }));
   return svg(WIDTH, HEIGHT, scene.caption, out);
 }
 
@@ -155,56 +139,3 @@ export const renderBefore = (): string =>
   drawScene({ caption: "Proxy A thinks pod 1 is empty. It is full, so the request is refused.", trail: WRONG_WAY, refused: true, circleZero: true });
 export const renderAfter = (): string =>
   drawScene({ caption: "One counter sees every job, so it picks pod 4. The request is served.", trail: RIGHT_WAY, counter: true, served: true });
-
-/** The part of a path covered after `share` of its length. */
-function partOf(path: readonly Point[], share: number): Point[] {
-  const lengths = path.slice(1).map((p, i) => Math.hypot(p.x - path[i]!.x, p.y - path[i]!.y));
-  let left = lengths.reduce((a, b) => a + b, 0) * share;
-  const out = [path[0]!];
-  for (const [i, length] of lengths.entries()) {
-    const [from, to] = [path[i]!, path[i + 1]!];
-    if (left >= length) out.push(to);
-    else {
-      const t = left / length;
-      out.push({ x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t });
-      break;
-    }
-    left -= length;
-  }
-  return out;
-}
-
-export async function renderStory(file: string): Promise<string> {
-  const frames: { scene: Scene; ms: number }[] = [];
-  const hold = (scene: Scene, ms: number): void => void frames.push({ scene, ms });
-  const travel = (scene: Scene, path: readonly Point[], before: readonly Point[], ms: number): void => {
-    const count = Math.round(ms / 60);
-    for (let i = 1; i <= count; i++) {
-      const t = i / count;
-      const part = partOf(path, t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
-      hold({ ...scene, request: part.at(-1)!, trail: [...before, ...part] }, 60);
-    }
-  };
-
-  hold({ step: "1", caption: "A cloud load balancer is really many proxies.", circleBox: true }, 3200);
-  hold({ step: "2", caption: "Each proxy counts only what it sent itself. They don't share." }, 4200);
-  const three: Scene = { step: "3", caption: "Proxy A sent nothing to pod 1, so it thinks pod 1 is empty.", circleZero: true };
-  travel(three, WRONG_WAY.slice(0, 2), [], 900);
-  hold({ ...three, request: AT_PROXY, trail: WRONG_WAY.slice(0, 2) }, 3400);
-  const four: Scene = { step: "4", caption: "But pod 1 is full. The request is refused.", circleZero: true };
-  travel(four, WRONG_WAY.slice(1), WRONG_WAY.slice(0, 1), 900);
-  hold({ ...four, trail: WRONG_WAY, refused: true }, 3200);
-  hold({ step: "5", caption: "Pod 4 had 3 free slots the whole time.", trail: WRONG_WAY, refused: true, pointAtFree: true }, 3200);
-  hold({ step: "6", caption: "The fix: one counter that sees every job.", counter: true }, 3600);
-  const seven: Scene = { step: "7", caption: "Now the request goes to pod 4, which had the most room.", counter: true };
-  travel(seven, RIGHT_WAY, [], 1800);
-  hold({ ...seven, trail: RIGHT_WAY, served: true }, 4500);
-
-  const images = await Promise.all(
-    frames.map(({ scene }) => sharp(Buffer.from(drawScene(scene))).flatten({ background: COLOR.card }).png().toBuffer()),
-  );
-  await sharp(images, { join: { animated: true } })
-    .gif({ delay: frames.map((f) => f.ms), loop: 0, colours: 96, dither: 0, effort: 8 })
-    .toFile(file);
-  return `${frames.length} frames, ${(frames.reduce((n, f) => n + f.ms, 0) / 1000).toFixed(1)} s`;
-}
