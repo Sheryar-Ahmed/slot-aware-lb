@@ -11,7 +11,7 @@ import { COLOR, svg, text } from "./style.ts";
 const WIDTH = 1000;
 const HEIGHT = 570;
 const FRAME_MS = 50;
-const SWITCH = 6000;
+export const SWITCH = 6000;
 const END = 12_500;
 const WARM_UP = 6000;
 const SEED = 3;
@@ -25,25 +25,26 @@ const PROXIES = [
 
 /** Travel times in ms. */
 const TO_PROXY = 450;
-const TO_POD = 750;
+export const TO_POD = 750;
 const TO_COUNTER = 300;
 const FROM_COUNTER = 400;
 const BOUNCE = 700;
 
-const USER_X = 44;
+export const USER_X = 44;
 const BALANCER = { x: 112, y: 20, width: 226, height: 456 };
-const CARD = { x: 126, y: 66, width: 198, height: 118, step: 132 };
+export const CARD = { x: 126, y: 66, width: 198, height: 118, step: 132 };
 const CLUSTER = { x: 420, y: 20, width: 560, height: 456 };
+const CLUSTER_FILL = "#f3f8fe";
 const COUNTER = { x: 478, y: 172, width: 186, height: 172 };
-const POD = { x: 768, y: 66, width: 196, height: 92, step: 101 };
-const SLOT = { size: 32, gap: 8 };
+export const POD = { x: 768, y: 66, width: 196, height: 92, step: 101 };
+export const SLOT = { size: 32, gap: 8 };
 
-interface Point {
+export interface Point {
   x: number;
   y: number;
 }
 
-interface Request {
+export interface Request {
   proxy: number;
   /** Which kind of job it is. Only changes the picture on the card. */
   kind: number;
@@ -109,14 +110,14 @@ const countAt = (all: readonly Request[], at: number, pod: number, proxy?: numbe
   all.filter((r) => r.pod === pod && r.decide <= at && r.end > at && (proxy === undefined || r.proxy === proxy)).length;
 
 const clamp = (n: number): number => Math.max(0, Math.min(1, n));
-const cardMiddle = (proxy: number): number => CARD.y + proxy * CARD.step + CARD.height / 2;
-const proxyOut = (proxy: number): Point => ({ x: CARD.x + CARD.width, y: cardMiddle(proxy) });
-const podDoor = (pod: number): Point => ({ x: POD.x, y: POD.y + pod * POD.step + POD.height / 2 });
-const counterIn: Point = { x: COUNTER.x, y: COUNTER.y + COUNTER.height / 2 };
-const counterOut: Point = { x: COUNTER.x + COUNTER.width, y: counterIn.y };
+export const cardMiddle = (proxy: number): number => CARD.y + proxy * CARD.step + CARD.height / 2;
+export const proxyOut = (proxy: number): Point => ({ x: CARD.x + CARD.width, y: cardMiddle(proxy) });
+export const podDoor = (pod: number): Point => ({ x: POD.x, y: POD.y + pod * POD.step + POD.height / 2 });
+export const counterIn: Point = { x: COUNTER.x, y: COUNTER.y + COUNTER.height / 2 };
+export const counterOut: Point = { x: COUNTER.x + COUNTER.width, y: counterIn.y };
 
 /** A connection leaves and arrives level, with a smooth bend in between. */
-const wire = (a: Point, b: Point): string => {
+export const wire = (a: Point, b: Point): string => {
   const middle = (a.x + b.x) / 2;
   return `M${a.x} ${a.y}C${middle} ${a.y} ${middle} ${b.y} ${b.x} ${b.y}`;
 };
@@ -156,11 +157,18 @@ const wheel = (x: number, y: number): string => {
   return `<g transform="translate(${x} ${y})" fill="none" stroke="${COLOR.blue}" stroke-width="2" stroke-linecap="round"><circle r="7"/><path d="${spokes}"/></g>`;
 };
 
-export function drawFrame(all: readonly Request[], t: number): string {
+/** Extra parts for a still picture: lines under the cards, marks on top, and its own caption. */
+export interface Still {
+  caption: string;
+  under: readonly string[];
+  over: readonly string[];
+}
+
+export function drawFrame(all: readonly Request[], t: number, still?: Still): string {
   const shared = clamp((t - SWITCH + 300) / 300);
   const after = t >= SWITCH + TO_POD;
   const out: string[] = [
-    `<rect x="${CLUSTER.x}" y="${CLUSTER.y}" width="${CLUSTER.width}" height="${CLUSTER.height}" rx="14" fill="#f3f8fe" stroke="${COLOR.blue}" stroke-width="1.5" stroke-dasharray="7 5"/>`,
+    `<rect x="${CLUSTER.x}" y="${CLUSTER.y}" width="${CLUSTER.width}" height="${CLUSTER.height}" rx="14" fill="${CLUSTER_FILL}" stroke="${COLOR.blue}" stroke-width="1.5" stroke-dasharray="7 5"/>`,
     wheel(CLUSTER.x + 28, CLUSTER.y + 25),
     text(CLUSTER.x + 48, CLUSTER.y + 31, "Kubernetes cluster", { size: 17, weight: 700 }),
     `<rect x="${BALANCER.x}" y="${BALANCER.y}" width="${BALANCER.width}" height="${BALANCER.height}" rx="14" fill="${COLOR.panel}" stroke="${COLOR.ink}" stroke-width="2"/>`,
@@ -173,6 +181,8 @@ export function drawFrame(all: readonly Request[], t: number): string {
   out.push(lines(PROXIES.map((_, i) => wire({ x: USER_X + 18, y: cardMiddle(i) }, { x: CARD.x, y: cardMiddle(i) })), 1));
   if (shared < 1) out.push(lines(PROXIES.flatMap((_, i) => PODS.map((pod) => wire(proxyOut(i), podDoor(pod)))), 1 - shared));
   if (shared > 0) out.push(lines([...PROXIES.map((_, i) => wire(proxyOut(i), counterIn)), ...PODS.map((pod) => wire(counterOut, podDoor(pod)))], shared));
+
+  if (still) out.push(...still.under);
 
   const moving = all.filter((r) => t >= r.start && t < r.arrive);
   // A short trail in the colour of the proxy shows which connection is in use.
@@ -256,14 +266,19 @@ export function drawFrame(all: readonly Request[], t: number): string {
     out.push(
       `<g opacity="${(1 - s ** 3).toFixed(2)}">`,
       jobCard(p, r.kind, COLOR.red, -120 * s),
-      text(p.x - 24, p.y + 5, "refused", { size: 14, weight: 700, fill: COLOR.red, anchor: "end" }),
+      // The outline keeps the word readable where it crosses a line.
+      `<g stroke="${CLUSTER_FILL}" stroke-width="7" stroke-linejoin="round" paint-order="stroke">${text(p.x - 24, p.y + 5, "refused", { size: 15, weight: 700, fill: COLOR.red, anchor: "end" })}</g>`,
       "</g>",
     );
   }
 
+  out.push(`<line x1="20" x2="980" y1="496" y2="496" stroke="${COLOR.line}" stroke-width="1.5"/>`);
+  if (still) {
+    out.push(...still.over, text(WIDTH / 2, 540, still.caption, { size: 24, weight: 700, anchor: "middle" }));
+    return svg(WIDTH, HEIGHT, still.caption, out);
+  }
   const refused = all.filter((r) => r.refused && r.viaCounter === after && r.end >= 0 && r.end <= t).length;
   out.push(
-    `<line x1="20" x2="980" y1="496" y2="496" stroke="${COLOR.line}" stroke-width="1.5"/>`,
     text(20, 540, after ? "One shared counter: every request finds a free slot." : "Separate counts: some requests hit a full pod.", { size: 24, weight: 700 }),
     text(980, 540, `Refused: ${refused}`, { size: 26, weight: 700, fill: refused > 0 ? COLOR.red : COLOR.green, anchor: "end" }),
   );
